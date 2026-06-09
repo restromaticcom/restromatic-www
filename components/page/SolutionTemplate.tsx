@@ -2,10 +2,9 @@ import Link from "next/link";
 import * as Icons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { ArrowRight } from "lucide-react";
-import { Button, Container, SectionHeading } from "@/components/ui/primitives";
+import { Button, Container, Placeholder, SectionHeading } from "@/components/ui/primitives";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
 import { SubHero } from "@/components/page/SubHero";
-import { Mock } from "@/components/mock/Mock";
 import { megaProduct } from "@/lib/pages";
 import type { SolutionPage } from "@/lib/pages";
 import { ADMIN_URL, DEMO_URL } from "@/lib/content";
@@ -120,7 +119,7 @@ export function SolutionTemplate({ page }: { page: SolutionPage }) {
                 aria-hidden
               />
               <div className="relative mx-auto flex max-w-xl flex-col items-center">
-                <Mock name={page.heroArt} className="w-full" />
+                <Placeholder label={page.heroArt} ratio="aspect-[16/10]" className="w-full" />
                 <h2 className="mt-10 text-3xl font-extrabold tracking-tight sm:text-4xl">
                   See it built for your kind of restaurant
                 </h2>

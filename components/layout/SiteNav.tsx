@@ -7,8 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import * as Icons from "lucide-react";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Logo, Button } from "@/components/ui/primitives";
-import { Mock } from "@/components/mock/Mock";
+import { Logo, Button, Placeholder } from "@/components/ui/primitives";
 import { nav } from "@/lib/content";
 import { megaProduct, megaSolutions, megaFeatured } from "@/lib/pages";
 import { cn } from "@/lib/utils";
@@ -209,7 +208,7 @@ function ProductMega() {
         <div className="relative overflow-hidden bg-mesh p-5">
           <div className="blob" style={{ background: "var(--color-brand)", width: 160, height: 160, top: -30, right: -20, opacity: 0.18 }} />
           <div className="relative flex h-full flex-col rounded-2xl border border-line bg-white/70 p-4 backdrop-blur">
-            <Mock name="storefront" className="mb-3 max-w-[260px]" />
+            <Placeholder label="Storefront preview" tone="brand" ratio="aspect-[16/10]" className="mb-3" />
             <p className="text-sm font-bold text-ink">{megaFeatured.title}</p>
             <p className="mt-1 text-xs leading-relaxed text-muted">{megaFeatured.desc}</p>
             <Link href={megaFeatured.href} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all">

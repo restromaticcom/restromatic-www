@@ -1,9 +1,8 @@
 import * as Icons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Check } from "lucide-react";
-import { Badge, Button, Container } from "@/components/ui/primitives";
+import { Badge, Button, Container, Placeholder } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/motion";
-import { Mock } from "@/components/mock/Mock";
 
 type CtaProp = { label: string; href: string };
 
@@ -121,7 +120,7 @@ export function SubHero({
                   aria-hidden
                 />
                 <div className="glass rounded-3xl p-3 shadow-xl shadow-ink/10">
-                  <Mock name={art} />
+                  <Placeholder label={art} ratio="aspect-[16/10]" />
                 </div>
               </div>
             </Reveal>

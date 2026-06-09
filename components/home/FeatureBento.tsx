@@ -1,8 +1,7 @@
 import * as Icons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Container, SectionHeading } from "@/components/ui/primitives";
+import { Container, Placeholder, SectionHeading } from "@/components/ui/primitives";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
-import { Mock } from "@/components/mock/Mock";
 import { features } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -45,7 +44,7 @@ export function FeatureBento() {
                   <h3 className="mt-5 text-lg font-bold text-ink">{item.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{item.desc}</p>
                   {big && (
-                    <Mock name={i === 0 ? "analytics" : "storefront"} className="mt-5" />
+                    <Placeholder label={i === 0 ? "Analytics screenshot" : "Storefront screenshot"} tone="brand" ratio="aspect-[16/10]" className="mt-5" />
                   )}
                 </div>
               </StaggerItem>

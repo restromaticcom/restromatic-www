@@ -1,8 +1,7 @@
 import * as Icons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Container, SectionHeading } from "@/components/ui/primitives";
+import { Container, Placeholder, SectionHeading } from "@/components/ui/primitives";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
-import { Mock } from "@/components/mock/Mock";
 import { platform } from "@/lib/content";
 
 export function Platform() {
@@ -42,7 +41,7 @@ export function Platform() {
           <Reveal delay={0.1}>
             <div className="relative flex h-full items-center justify-center">
               <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-ink/10 blur-3xl" aria-hidden />
-              <Mock name="POS" className="max-w-md" />
+              <Placeholder label="POS screen — screenshot" tone="dark" ratio="aspect-[4/3]" className="max-w-md" />
             </div>
           </Reveal>
         </div>

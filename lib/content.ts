@@ -252,3 +252,39 @@ export const footer = {
   legal: ["Privacy Policy", "Terms of Service", "Refund Policy"],
   socials: ["Facebook", "Instagram", "Linkedin"],
 };
+
+export const commission = {
+  eyebrow: "Keep what you earn",
+  title: "Stop handing 30% to the aggregators.",
+  highlight: "30%",
+  subtitle:
+    "Every order on your own website, app, WhatsApp or POS is 100% yours — your sales, your margins, your customers. We charge a flat monthly fee, never a cut.",
+  aggregator: {
+    label: "With aggregators",
+    points: ["Up to 30% commission on every order", "You never own the customer", "Your brand buried in a marketplace", "Stuck in constant price wars"],
+  },
+  restromatic: {
+    label: "With Restromatic",
+    points: ["0% commission — a flat monthly fee", "Own every customer and their data", "Your brand, storefront and domain", "Keep your full margin"],
+  },
+  callout: {
+    stat: "Rs 300,000",
+    text: "kept every month on Rs 1,000,000 of orders that would otherwise go to a 30% aggregator.",
+  },
+};
+
+export const pakistan = {
+  eyebrow: "Built for Pakistan",
+  title: "Made for how Pakistan eats.",
+  highlight: "Pakistan",
+  subtitle: "Local payments, WhatsApp, Urdu and FBR compliance — built in from day one, not bolted on later.",
+  items: [
+    { icon: "Wallet", title: "Local payments", desc: "JazzCash, Easypaisa, card and cash on delivery — ready out of the box." },
+    { icon: "ShieldCheck", title: "FBR-ready invoicing", desc: "Real-time reporting to FBR, PRA, SRB & KPRA — penalty-safe." },
+    { icon: "MessageCircle", title: "WhatsApp ordering", desc: "Sell on the channel every customer already uses every day." },
+    { icon: "Languages", title: "Urdu support", desc: "A storefront and receipts your customers read with ease." },
+    { icon: "WifiOff", title: "Offline POS", desc: "Keep selling through outages — it syncs the moment you're back." },
+    { icon: "MapPinned", title: "Local delivery", desc: "Zone-based fees and ETAs tuned to your city, area by area." },
+  ],
+  payments: ["JazzCash", "Easypaisa", "Visa", "Mastercard", "Cash"],
+};
