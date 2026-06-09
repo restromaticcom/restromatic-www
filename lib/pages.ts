@@ -73,7 +73,7 @@ export const productPages: Record<string, ProductPage> = {
     slug: "online-ordering", icon: "Globe", eyebrow: "Online Ordering",
     title: "Take orders on your own site —", highlight: "keep every rupee.",
     subtitle: "A beautiful, branded ordering website with zero commission. Keep 100% of your sales and 100% of your customer data instead of handing 30% to an aggregator.",
-    heroArt: "Branded ordering website", cta: { label: "Start free trial", href: ADMIN_URL },
+    heroArt: "Branded ordering website", cta: { label: "Get started", href: ADMIN_URL },
     bullets: ["No commission, ever", "Your own domain", "Live in a day", "Mobile-perfect"],
     features: [
       { icon: "BadgePercent", title: "0% commission", desc: "Flat monthly fee — never a cut of your orders." },
@@ -88,7 +88,7 @@ export const productPages: Record<string, ProductPage> = {
     slug: "pos", icon: "Store", eyebrow: "Point of Sale",
     title: "A POS your staff", highlight: "actually love.",
     subtitle: "Ring up dine-in, takeaway and delivery in seconds — with variants, add-ons, split bills and PIN logins. Works offline when the internet drops.",
-    heroArt: "POS order screen", cta: { label: "Start free trial", href: ADMIN_URL },
+    heroArt: "POS order screen", cta: { label: "Get started", href: ADMIN_URL },
     bullets: ["Offline mode", "Any device", "Any printer", "PIN logins"],
     features: [
       { icon: "Zap", title: "Order in seconds", desc: "Snappy item grid, variants and add-ons keep the line moving." },
@@ -103,7 +103,7 @@ export const productPages: Record<string, ProductPage> = {
     slug: "whatsapp-ordering", icon: "MessageCircle", eyebrow: "WhatsApp Ordering",
     title: "Sell where your customers", highlight: "already are.",
     subtitle: "Let customers browse and order right inside WhatsApp, get instant confirmations and delivery updates, and bring them back with broadcasts — on Pakistan's #1 channel.",
-    heroArt: "WhatsApp ordering chat", cta: { label: "Start free trial", href: ADMIN_URL },
+    heroArt: "WhatsApp ordering chat", cta: { label: "Get started", href: ADMIN_URL },
     bullets: ["Conversational ordering", "Auto confirmations", "Status updates", "Broadcasts"],
     features: [
       { icon: "MessageSquare", title: "Order in chat", desc: "Customers pick items and pay without leaving WhatsApp." },
@@ -133,7 +133,7 @@ export const productPages: Record<string, ProductPage> = {
     slug: "kitchen-display", icon: "MonitorPlay", eyebrow: "Kitchen Display",
     title: "Keep the kitchen", highlight: "in perfect sync.",
     subtitle: "Send every order straight to the kitchen screen, colour-coded by status. Bump items as they're ready and keep prep times tight across every station.",
-    heroArt: "Kitchen display screen", cta: { label: "Start free trial", href: ADMIN_URL },
+    heroArt: "Kitchen display screen", cta: { label: "Get started", href: ADMIN_URL },
     bullets: ["Real-time tickets", "Colour-coded", "Bump to ready", "Per-station"],
     features: [
       { icon: "Timer", title: "Live tickets", desc: "Orders appear instantly with elapsed-time tracking." },
@@ -148,7 +148,7 @@ export const productPages: Record<string, ProductPage> = {
     slug: "inventory", icon: "Boxes", eyebrow: "Inventory & Recipes",
     title: "Know your food cost —", highlight: "to the gram.",
     subtitle: "Track ingredients, build recipes and auto-deduct stock on every sale. Get low-stock alerts before you run out and protect your margins.",
-    heroArt: "Inventory dashboard", cta: { label: "Start free trial", href: ADMIN_URL },
+    heroArt: "Inventory dashboard", cta: { label: "Get started", href: ADMIN_URL },
     bullets: ["Live stock", "Auto-deduction", "Recipe costing", "Low-stock alerts"],
     features: [
       { icon: "Boxes", title: "Live stock levels", desc: "See exactly what's on hand across every branch." },
@@ -163,7 +163,7 @@ export const productPages: Record<string, ProductPage> = {
     slug: "delivery", icon: "MapPinned", eyebrow: "Delivery & Riders",
     title: "Own your delivery,", highlight: "end to end.",
     subtitle: "Draw delivery zones on a map, set per-zone fees and ETAs, assign riders and share live tracking — no aggregator middleman.",
-    heroArt: "Delivery zones map", cta: { label: "Start free trial", href: ADMIN_URL },
+    heroArt: "Delivery zones map", cta: { label: "Get started", href: ADMIN_URL },
     bullets: ["Geo-fenced zones", "Per-zone fees", "Rider assignment", "Live tracking"],
     features: [
       { icon: "MapPinned", title: "Geo-fenced zones", desc: "Draw exactly where you deliver, area by area." },
@@ -178,7 +178,7 @@ export const productPages: Record<string, ProductPage> = {
     slug: "loyalty", icon: "Gift", eyebrow: "Loyalty & Marketing",
     title: "Turn first orders into", highlight: "regulars.",
     subtitle: "Reward customers with points, run a flexible discount engine, and bring them back with targeted offers — all built in, no extra tools.",
-    heroArt: "Loyalty & offers", cta: { label: "Start free trial", href: ADMIN_URL },
+    heroArt: "Loyalty & offers", cta: { label: "Get started", href: ADMIN_URL },
     bullets: ["Points program", "Promo codes", "First-order offers", "Free delivery"],
     features: [
       { icon: "Gift", title: "Points & rewards", desc: "Auto-award points and let customers redeem at checkout." },
@@ -193,7 +193,7 @@ export const productPages: Record<string, ProductPage> = {
     slug: "ai", icon: "Sparkles", eyebrow: "AI Insights",
     title: "AI that grows", highlight: "your tickets.",
     subtitle: "Let AI write your menu, suggest smart upsells at checkout and forecast demand — turning your data into bigger orders and less waste.",
-    heroArt: "AI insights dashboard", cta: { label: "Start free trial", href: ADMIN_URL },
+    heroArt: "AI insights dashboard", cta: { label: "Get started", href: ADMIN_URL },
     bullets: ["Menu content", "Smart upsells", "Demand forecasting", "Waste insights"],
     features: [
       { icon: "PenLine", title: "AI menu content", desc: "Generate descriptions and section copy in seconds." },
@@ -208,7 +208,7 @@ export const productPages: Record<string, ProductPage> = {
     slug: "analytics", icon: "BarChart3", eyebrow: "Reports & Analytics",
     title: "Decide with data,", highlight: "in real time.",
     subtitle: "Revenue, top items, staff performance and channel mix — updated live across every branch, on any device, wherever you are.",
-    heroArt: "Analytics dashboard", cta: { label: "Start free trial", href: ADMIN_URL },
+    heroArt: "Analytics dashboard", cta: { label: "Get started", href: ADMIN_URL },
     bullets: ["Live revenue", "Top items", "By branch", "Any device"],
     features: [
       { icon: "Activity", title: "Live dashboards", desc: "Sales and orders update the moment they happen." },

@@ -10,7 +10,7 @@ function Social({ name }: { name: string }) {
     <a
       href="#"
       aria-label={name}
-      className="grid size-10 place-items-center rounded-xl border border-line bg-white text-muted transition-colors hover:border-brand/40 hover:bg-brand-50 hover:text-brand"
+      className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-white/60 transition-colors hover:border-brand hover:bg-brand hover:text-white"
     >
       <C className="size-[18px]" />
     </a>
@@ -19,13 +19,14 @@ function Social({ name }: { name: string }) {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-cream">
-      <div className="shell py-16">
+    <footer className="relative overflow-hidden bg-ink text-white">
+      <div className="blob" style={{ background: "var(--color-brand)", width: 420, height: 420, top: -160, left: -80, opacity: 0.12 }} />
+      <div className="shell relative py-16">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_2fr]">
           <div className="max-w-sm">
-            <Logo />
-            <p className="mt-4 text-sm leading-relaxed text-muted">{footer.blurb}</p>
-            <p className="mt-4 text-sm font-semibold text-brand">Your Restaurant, Automatic.</p>
+            <Logo className="brightness-0 invert" />
+            <p className="mt-4 text-sm leading-relaxed text-white/55">{footer.blurb}</p>
+            <p className="mt-4 text-sm font-semibold text-brand-300">Your Restaurant, Automatic.</p>
             <div className="mt-5 flex gap-2">
               {footer.socials.map((s) => (
                 <Social key={s} name={s} />
@@ -36,11 +37,11 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {footer.columns.map((col) => (
               <div key={col.title}>
-                <p className="text-sm font-bold text-ink">{col.title}</p>
+                <p className="text-sm font-bold text-white">{col.title}</p>
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className="text-sm text-muted transition-colors hover:text-brand">
+                      <Link href={l.href} className="text-sm text-white/55 transition-colors hover:text-white">
                         {l.label}
                       </Link>
                     </li>
@@ -51,11 +52,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/45 sm:flex-row">
           <p>© {new Date().getFullYear()} Restromatic. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {footer.legal.map((l) => (
-              <Link key={l} href="#" className="transition-colors hover:text-ink">
+              <Link key={l} href="#" className="transition-colors hover:text-white">
                 {l}
               </Link>
             ))}

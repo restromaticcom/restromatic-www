@@ -83,7 +83,7 @@ export function ProductTemplate({ page }: { page: ProductPage }) {
                   Ready to put {page.eyebrow.toLowerCase()} to work?
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-ink-700">
-                  Start your 14-day free trial — no card, no commission, no risk.
+                  Get started today — commission-free, with free setup.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button href={page.cta.href} size="lg">

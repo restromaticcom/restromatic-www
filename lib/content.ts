@@ -24,7 +24,7 @@ export const hero = {
   highlight: "one screen.",
   subtitle:
     "Restromatic is the all-in-one operating system for Pakistani restaurants — commission-free online ordering, a blazing-fast POS, kitchen displays, inventory, loyalty and delivery, all in a single dashboard you actually own.",
-  primaryCta: { label: "Start your 14-day free trial", href: ADMIN_URL },
+  primaryCta: { label: "Get started", href: ADMIN_URL },
   secondaryCta: { label: "See a live storefront", href: DEMO_URL },
   bullets: ["No commission, ever", "Go live in a day", "FBR-ready invoicing", "24/7 support"],
   rating: "Built for dhabas to multi-branch chains",
@@ -34,7 +34,7 @@ export const stats = [
   { value: "0%", label: "Commission on your orders" },
   { value: "1 day", label: "Average time to go live" },
   { value: "4", label: "Order channels, one dashboard" },
-  { value: "14-day", label: "Free trial, no card needed" },
+  { value: "24/7", label: "Support, every day" },
 ];
 
 export const workflow = {
@@ -142,14 +142,14 @@ export const restaurantTypes = {
 export const pricing = {
   eyebrow: "Simple, honest pricing",
   title: "Plans that scale with you — never a cut of your sales",
-  subtitle: "Every plan is commission-free and includes a 14-day free trial. No card required to start.",
+  subtitle: "Every plan is commission-free — a simple flat monthly fee, never a cut of your sales.",
   note: "Prices in PKR / month, billed monthly. Annual billing saves you two months.",
   tiers: [
     {
       name: "Starter",
       price: "4,999",
       tagline: "For a single outlet getting online.",
-      cta: "Start free trial",
+      cta: "Get started",
       featured: false,
       features: ["1 branch", "1 POS terminal", "Up to 50 menu items", "Commission-free ordering website", "Basic reports", "WhatsApp confirmations", "Email support"],
     },
@@ -157,7 +157,7 @@ export const pricing = {
       name: "Growth",
       price: "9,999",
       tagline: "For growing restaurants going multi-channel.",
-      cta: "Start free trial",
+      cta: "Get started",
       featured: true,
       features: ["Up to 3 branches", "3 POS terminals", "Unlimited menu items", "Mobile app", "Loyalty program", "Inventory & recipes", "WhatsApp ordering", "Priority support"],
     },
@@ -165,7 +165,7 @@ export const pricing = {
       name: "Pro",
       price: "19,999",
       tagline: "For established, multi-branch brands.",
-      cta: "Start free trial",
+      cta: "Get started",
       featured: false,
       features: ["Up to 10 branches", "Unlimited POS terminals", "Advanced reports", "AI insights & upsells", "Delivery zones & rider app", "Custom domain", "FBR integration", "Dedicated manager"],
     },
@@ -203,7 +203,7 @@ export const faq = {
     { q: "Can I use my own domain?", a: "Absolutely. Run your storefront on your own domain (e.g. yourrestaurant.com) with full branding, or use a free restromatic.com subdomain to start." },
     { q: "Do you support multiple branches?", a: "Yes. Manage every outlet from one dashboard with branch-specific menus, pricing and hours, plus rolled-up reporting for the owner. Plans scale from a single dhaba to large chains." },
     { q: "What payment methods can my customers use?", a: "Cash on delivery, cards, JazzCash and Easypaisa out of the box, with more on the way — configured per restaurant and region." },
-    { q: "Is there really a free trial?", a: "Yes — 14 days, full features, no credit card required. Set everything up, take real orders, and decide once you've seen it work." },
+    { q: "Are there any setup or hidden fees?", a: "No — Restromatic is a simple flat monthly subscription with free setup and menu import. No commission, no per-order fees, no surprises." },
   ],
 };
 
@@ -211,10 +211,10 @@ export const cta = {
   badge: "Your Restaurant, Automatic",
   title: "Ready to put your restaurant on autopilot?",
   subtitle:
-    "Join the restaurants ditching commissions and clutter for one platform that just works. Start free — no card, no commitment, no risk.",
-  primary: { label: "Start your free trial", href: ADMIN_URL },
+    "Join the restaurants ditching commissions and clutter for one platform that just works. Get started today — commission-free, with free setup and no long-term lock-in.",
+  primary: { label: "Get started", href: ADMIN_URL },
   secondary: { label: "Book a demo", href: "#contact" },
-  reassurances: ["14-day free trial", "No credit card required", "Free setup & menu import", "Cancel anytime"],
+  reassurances: ["Free setup & menu import", "No commission, ever", "Go live in a day", "Cancel anytime"],
 };
 
 export const contactForm = {
@@ -244,7 +244,7 @@ export const footer = {
       { label: "Book a demo", href: "#contact" },
     ]},
     { title: "Get started", links: [
-      { label: "Start free trial", href: ADMIN_URL },
+      { label: "Get started", href: ADMIN_URL },
       { label: "View a live store", href: DEMO_URL },
       { label: "Admin login", href: ADMIN_URL },
     ]},

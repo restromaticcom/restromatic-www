@@ -79,10 +79,10 @@ export function JoinForm() {
       </div>
 
       <Button type="submit" variant="primary" size="lg" className="mt-6 w-full">
-        Create my account — start free
+        Create my account
       </Button>
       <p className="mt-3 text-center text-xs text-muted">
-        No credit card required · 14-day free trial · Cancel anytime
+        Free setup · No commission · Cancel anytime
       </p>
       <p className="mt-4 text-center text-sm text-muted">
         Already have an account?{" "}

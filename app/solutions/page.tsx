@@ -28,7 +28,7 @@ export default function SolutionsOverviewPage() {
         highlight="your kind of restaurant."
         subtitle="Restromatic flexes to how you actually run — fast food, fine dine, cafe, cloud kitchen and multi-branch chains. One platform, tuned to your floor."
         bullets={["Tailored workflows", "Same one platform", "Go live in a day"]}
-        ctaPrimary={{ label: "Start free trial", href: ADMIN_URL }}
+        ctaPrimary={{ label: "Get started", href: ADMIN_URL }}
         ctaSecondary={{ label: "See a live store", href: DEMO_URL }}
         art="Restaurant types overview"
         icon="UtensilsCrossed"
@@ -84,7 +84,7 @@ export default function SolutionsOverviewPage() {
                     Book a demo
                   </Button>
                   <Button href={ADMIN_URL} variant="secondary" size="lg">
-                    Start free trial
+                    Get started
                   </Button>
                 </div>
               </div>

@@ -60,9 +60,9 @@
     border: 1px solid color-mix(in srgb, #18181b 8%, transparent);
   }
 
-  /* Gradient text */
+  /* Gradient text — matches the logo's red → orange-red mark (no yellow) */
   .gradient-text {
-    background: linear-gradient(100deg, var(--color-brand), var(--color-coral) 55%, var(--color-amber));
+    background: linear-gradient(100deg, var(--color-brand), #ff6a4d);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

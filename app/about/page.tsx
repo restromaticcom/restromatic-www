@@ -16,7 +16,7 @@ function icon(name: string): LucideIcon {
   return (Icons[name as keyof typeof Icons] as LucideIcon) ?? Icons.Circle;
 }
 
-/** Split a stat value like "14-day" or "0%" into a leading number + the rest. */
+/** Split a stat value like "1 day" or "0%" into a leading number + the rest. */
 function parseStat(value: string) {
   const match = value.match(/^([\d,]+)(.*)$/);
   if (!match) return { numeric: null as number | null, prefix: "", suffix: value };
@@ -32,7 +32,7 @@ export default function AboutPage() {
         title={aboutPage.title}
         highlight="operating system"
         subtitle={aboutPage.subtitle}
-        ctaPrimary={{ label: "Start free trial", href: ADMIN_URL }}
+        ctaPrimary={{ label: "Get started", href: ADMIN_URL }}
         ctaSecondary={{ label: "See a live store", href: DEMO_URL }}
         art="The Restromatic team"
         icon="Heart"
@@ -122,7 +122,7 @@ export default function AboutPage() {
                 />
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button href={ADMIN_URL} size="lg">
-                    Start free trial
+                    Get started
                   </Button>
                   <Button href="/contact" variant="secondary" size="lg">
                     Talk to us

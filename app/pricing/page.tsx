@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Pricing — Simple, honest, commission-free",
   description:
-    "Plans that scale with you and never take a cut of your sales. Every Restromatic plan is commission-free with a 14-day free trial — no card required.",
+    "Plans that scale with you and never take a cut of your sales. Every Restromatic plan is commission-free — a flat monthly fee with free setup.",
 };
 
 function priceDisplay(price: string) {
@@ -20,7 +20,7 @@ function priceDisplay(price: string) {
 
 const reassurances = [
   { icon: BadgePercent, title: "0% commission", desc: "A flat monthly fee — we never take a cut of your sales." },
-  { icon: ShieldCheck, title: "14-day free trial", desc: "Full features, no credit card. Decide once you've seen it work." },
+  { icon: ShieldCheck, title: "No setup fees", desc: "Free setup and menu import — get going without extra cost." },
   { icon: RefreshCcw, title: "Cancel anytime", desc: "No lock-in contracts. Stay because it works, not because you're stuck." },
   { icon: Headset, title: "Free setup & support", desc: "We help you import your menu and go live — at no extra cost." },
 ];
@@ -33,7 +33,7 @@ export default function PricingPage() {
         title="Simple, honest pricing."
         highlight="honest pricing."
         subtitle={pricing.subtitle}
-        bullets={["No commission, ever", "14-day free trial", "No card required"]}
+        bullets={["No commission, ever", "Free setup & menu import", "Cancel anytime"]}
         icon="Tag"
       />
 
@@ -164,14 +164,14 @@ export default function PricingPage() {
               />
               <div className="relative mx-auto flex max-w-2xl flex-col items-center">
                 <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                  Start free. Pay only when you&apos;re ready.
+                  Commission-free, with free setup.
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-ink-700">
-                  14 days, full features, no credit card. Take real orders and decide.
+                  Free setup, free menu import, and a team that gets you live in a day.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button href={ADMIN_URL} size="lg">
-                    Start your free trial
+                    Get started
                   </Button>
                   <Button href={DEMO_URL} variant="secondary" size="lg">
                     See a live store

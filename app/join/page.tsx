@@ -5,9 +5,9 @@ import { Reveal } from "@/components/ui/motion";
 import { JoinForm } from "@/components/page/JoinForm";
 
 export const metadata: Metadata = {
-  title: "Join Now — Start your free trial",
+  title: "Join Now — Get started",
   description:
-    "Create your Restromatic account in minutes. Set up your menu, branches and branded ordering site, and start taking commission-free orders today. 14-day free trial, no card required.",
+    "Create your Restromatic account in minutes. Set up your menu, branches and branded ordering site, and start taking commission-free orders today.",
 };
 
 const included = [
@@ -19,7 +19,7 @@ const included = [
   "Free setup & menu import — live in a day",
 ];
 
-const reassurances = ["14-day free trial", "No credit card required", "Cancel anytime", "24/7 support"];
+const reassurances = ["Free setup & menu import", "No commission, ever", "Cancel anytime", "24/7 support"];
 
 export default function JoinPage() {
   return (
@@ -32,7 +32,7 @@ export default function JoinPage() {
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <Reveal>
             <Badge>
-              <Sparkles className="size-3.5" /> Start free — 14 days
+              <Sparkles className="size-3.5" /> Get started in minutes
             </Badge>
           </Reveal>
           <Reveal delay={0.05}>

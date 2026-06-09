@@ -23,7 +23,7 @@ export function SolutionTemplate({ page }: { page: SolutionPage }) {
         title={page.title}
         highlight={page.highlight}
         subtitle={page.subtitle}
-        ctaPrimary={{ label: "Start free trial", href: ADMIN_URL }}
+        ctaPrimary={{ label: "Get started", href: ADMIN_URL }}
         ctaSecondary={{ label: "See a live store", href: DEMO_URL }}
         art={page.heroArt}
         icon={page.icon}
@@ -124,11 +124,11 @@ export function SolutionTemplate({ page }: { page: SolutionPage }) {
                   See it built for your kind of restaurant
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-ink-700">
-                  Start free for 14 days — commission-free, no card required.
+                  Get started — commission-free, with free setup and no lock-in.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button href={ADMIN_URL} size="lg">
-                    Start free trial
+                    Get started
                   </Button>
                   <Button href="/contact" variant="secondary" size="lg">
                     Book a demo

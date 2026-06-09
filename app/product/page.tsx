@@ -28,7 +28,7 @@ export default function ProductOverviewPage() {
         highlight="Every tool you need."
         subtitle="Stop juggling five disconnected systems. Restromatic brings ordering, POS, kitchen, inventory, delivery, marketing and analytics into one dashboard you actually own."
         bullets={["No commission, ever", "One login", "Go live in a day"]}
-        ctaPrimary={{ label: "Start free trial", href: ADMIN_URL }}
+        ctaPrimary={{ label: "Get started", href: ADMIN_URL }}
         ctaSecondary={{ label: "See a live store", href: DEMO_URL }}
         art="Restromatic platform overview"
         icon="LayoutGrid"
@@ -94,11 +94,11 @@ export default function ProductOverviewPage() {
                   Everything your restaurant needs, in one place
                 </h2>
                 <p className="mt-4 text-lg leading-relaxed text-ink-700">
-                  Start your 14-day free trial — no card, no commission, no risk.
+                  Get started today — commission-free, with free setup.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Button href={ADMIN_URL} size="lg">
-                    Start free trial
+                    Get started
                   </Button>
                   <Button href="/pricing" variant="secondary" size="lg">
                     View pricing
