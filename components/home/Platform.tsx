@@ -1,7 +1,8 @@
 import * as Icons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Container, Placeholder, SectionHeading } from "@/components/ui/primitives";
+import { Container, SectionHeading } from "@/components/ui/primitives";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
+import { Mock } from "@/components/mock/Mock";
 import { platform } from "@/lib/content";
 
 export function Platform() {
@@ -39,14 +40,9 @@ export function Platform() {
 
           {/* Right: dark POS visual */}
           <Reveal delay={0.1}>
-            <div className="relative h-full">
+            <div className="relative flex h-full items-center justify-center">
               <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-ink/10 blur-3xl" aria-hidden />
-              <Placeholder
-                label="Restromatic POS — counter view"
-                tone="dark"
-                ratio="aspect-[4/3] lg:aspect-auto lg:h-full"
-                className="h-full"
-              />
+              <Mock name="POS" className="max-w-md" />
             </div>
           </Reveal>
         </div>

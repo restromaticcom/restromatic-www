@@ -6,8 +6,13 @@ import { workflow } from "@/lib/content";
 
 export function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-cream py-24 sm:py-32">
-      <Container>
+    <section id="how-it-works" className="relative overflow-hidden bg-cream py-24 sm:py-32">
+      <div
+        className="blob"
+        style={{ background: "var(--color-brand)", width: 360, height: 360, top: -100, right: -80, left: "auto", opacity: 0.1 }}
+        aria-hidden
+      />
+      <Container className="relative">
         <Reveal>
           <SectionHeading
             eyebrow={workflow.eyebrow}

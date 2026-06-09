@@ -1,16 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
-import { Badge, Button, Container, Placeholder } from "@/components/ui/primitives";
+import { Check, Bell, MessageCircle, TrendingUp, Star } from "lucide-react";
+import { Container, Badge, Button } from "@/components/ui/primitives";
+import { DashboardMock } from "@/components/mock/DashboardMock";
 import { hero } from "@/lib/content";
 
-/** Wrap the highlight substring of the title in a gradient-text span. */
-function HeroTitle() {
-  const idx = hero.title.indexOf(hero.highlight);
-  if (idx === -1) return <>{hero.title}</>;
-  const before = hero.title.slice(0, idx);
-  const after = hero.title.slice(idx + hero.highlight.length);
+const ease = [0.22, 1, 0.36, 1] as const;
+
+function Title() {
+  const [before, after] = hero.title.split(hero.highlight);
   return (
     <>
       {before}
@@ -20,111 +19,93 @@ function HeroTitle() {
   );
 }
 
+const floatT = (delay: number) => ({
+  initial: { opacity: 0, y: 16, scale: 0.96 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  transition: { duration: 0.6, ease, delay },
+});
+
 export function Hero() {
   return (
-    <section className="bg-mesh relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28">
-      {/* animated blobs */}
-      <div
-        className="blob"
-        style={{ background: "var(--color-brand)", width: 420, height: 420, top: -120, left: -80 }}
-        aria-hidden
-      />
-      <div
-        className="blob"
-        style={{ background: "var(--color-amber)", width: 360, height: 360, top: -60, right: -60, left: "auto", animationDelay: "-4s" }}
-        aria-hidden
-      />
-      <div
-        className="blob"
-        style={{ background: "var(--color-coral)", width: 380, height: 380, bottom: -160, left: "40%", top: "auto", animationDelay: "-8s" }}
-        aria-hidden
-      />
-      {/* grid accent */}
-      <div className="bg-grid absolute inset-0" aria-hidden />
+    <section className="relative overflow-hidden bg-mesh pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <div className="blob" style={{ background: "var(--color-brand)", width: 460, height: 460, top: -160, left: -100, opacity: 0.16 }} />
+      <div className="blob" style={{ background: "var(--color-amber)", width: 380, height: 380, top: -120, right: -80, opacity: 0.14, animationDelay: "3s" }} />
+      <div className="blob" style={{ background: "var(--color-coral)", width: 320, height: 320, top: 200, left: "40%", opacity: 0.1, animationDelay: "6s" }} />
+      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden />
 
       <Container className="relative">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Badge>{hero.badge}</Badge>
+        <div className="mx-auto max-w-3xl text-center">
+          <motion.div {...floatT(0)}>
+            <Badge>
+              <Star className="size-3.5 fill-brand" /> {hero.badge}
+            </Badge>
           </motion.div>
-
-          <motion.h1
-            className="mt-6 text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-          >
-            <HeroTitle />
+          <motion.h1 {...floatT(0.07)} className="mt-6 text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+            <Title />
           </motion.h1>
-
-          <motion.p
-            className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-700 sm:text-xl"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-          >
+          <motion.p {...floatT(0.14)} className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
             {hero.subtitle}
           </motion.p>
-
-          <motion.div
-            className="mt-9 flex flex-col items-center gap-3 sm:flex-row"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
-          >
-            <Button href={hero.primaryCta.href} size="lg">
-              {hero.primaryCta.label}
-            </Button>
-            <Button href={hero.secondaryCta.href} variant="secondary" size="lg">
-              {hero.secondaryCta.label}
-            </Button>
+          <motion.div {...floatT(0.2)} className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button href={hero.primaryCta.href} variant="primary" size="lg">{hero.primaryCta.label}</Button>
+            <Button href={hero.secondaryCta.href} variant="secondary" size="lg">{hero.secondaryCta.label}</Button>
           </motion.div>
-
-          <motion.ul
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
-          >
+          <motion.div {...floatT(0.26)} className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted">
             {hero.bullets.map((b) => (
-              <li key={b} className="flex items-center gap-1.5 text-sm font-medium text-ink-700">
-                <span className="grid size-5 place-items-center rounded-full bg-emerald/10 text-emerald">
-                  <Check className="size-3.5" strokeWidth={2.5} />
-                </span>
-                {b}
-              </li>
+              <span key={b} className="inline-flex items-center gap-1.5">
+                <Check className="size-4 text-emerald" /> {b}
+              </span>
             ))}
-          </motion.ul>
+          </motion.div>
         </div>
 
-        {/* Floating product visual */}
-        <motion.div
-          className="relative mx-auto mt-16 max-w-5xl"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-        >
-          {/* brand glow */}
-          <div
-            className="absolute -inset-x-10 -top-10 bottom-0 -z-10 rounded-[2.5rem] bg-brand/20 blur-3xl"
-            aria-hidden
-          />
+        {/* Product mockup + floating chips */}
+        <div className="relative mx-auto mt-16 max-w-5xl">
+          <div className="absolute inset-x-10 -top-6 -bottom-6 rounded-[2.5rem] bg-brand/10 blur-3xl" aria-hidden />
           <motion.div
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="glass rounded-3xl p-3 shadow-xl shadow-ink/10"
+            initial={{ opacity: 0, y: 40, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, ease, delay: 0.3 }}
+            className="relative"
           >
-            <Placeholder
-              label="Product dashboard — admin + storefront"
-              ratio="aspect-[16/9]"
-              className="rounded-2xl"
-            />
+            <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
+              <DashboardMock />
+            </motion.div>
           </motion.div>
-        </motion.div>
+
+          {/* Chip: new order */}
+          <motion.div {...floatT(0.7)} className="absolute -left-4 top-10 hidden md:block">
+            <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} className="glass flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-xl shadow-ink/10">
+              <span className="grid size-8 place-items-center rounded-xl bg-emerald/10 text-emerald"><Bell className="size-4" /></span>
+              <span className="text-left">
+                <span className="block text-xs font-bold text-ink">New order · SF-1042</span>
+                <span className="block text-[11px] text-muted">Rs 1,605 · Gulberg</span>
+              </span>
+            </motion.div>
+          </motion.div>
+
+          {/* Chip: revenue */}
+          <motion.div {...floatT(0.85)} className="absolute -right-4 top-1/3 hidden md:block">
+            <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }} className="glass flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-xl shadow-ink/10">
+              <span className="grid size-8 place-items-center rounded-xl bg-gradient-to-br from-brand to-coral text-white"><TrendingUp className="size-4" /></span>
+              <span className="text-left">
+                <span className="block text-xs font-bold text-ink">Rs 248,900 today</span>
+                <span className="block text-[11px] text-emerald-600">+12.4% vs yesterday</span>
+              </span>
+            </motion.div>
+          </motion.div>
+
+          {/* Chip: whatsapp */}
+          <motion.div {...floatT(1)} className="absolute -bottom-5 left-12 hidden lg:block">
+            <motion.div animate={{ y: [0, 7, 0] }} transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }} className="glass flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-xl shadow-ink/10">
+              <span className="grid size-8 place-items-center rounded-xl bg-[#25D366]/15 text-[#1da851]"><MessageCircle className="size-4" /></span>
+              <span className="text-left">
+                <span className="block text-xs font-bold text-ink">Order on WhatsApp</span>
+                <span className="block text-[11px] text-muted">&ldquo;1x Zinger, 2x Coke&rdquo;</span>
+              </span>
+            </motion.div>
+          </motion.div>
+        </div>
       </Container>
     </section>
   );

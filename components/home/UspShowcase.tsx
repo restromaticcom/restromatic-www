@@ -1,8 +1,9 @@
 import * as Icons from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Check } from "lucide-react";
-import { Container, Placeholder, SectionHeading } from "@/components/ui/primitives";
+import { Container, SectionHeading } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/motion";
+import { Mock } from "@/components/mock/Mock";
 import { usps } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -52,7 +53,7 @@ export function UspShowcase() {
                       aria-hidden
                     />
                     <div className="glass rounded-3xl p-3 shadow-xl shadow-ink/5">
-                      <Placeholder label={item.art} tone="brand" ratio="aspect-[4/3]" className="rounded-2xl" />
+                      <Mock name={item.art} />
                     </div>
                   </div>
                 </div>

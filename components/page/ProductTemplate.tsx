@@ -100,8 +100,9 @@ export function ProductTemplate({ page }: { page: ProductPage }) {
       </section>
 
       {/* Explore more */}
-      <section className="bg-white py-24 sm:py-32">
-        <Container>
+      <section className="relative overflow-hidden bg-white py-24 sm:py-32">
+        <div className="bg-grid absolute inset-x-0 top-0 h-48 opacity-50 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
+        <Container className="relative">
           <Reveal>
             <SectionHeading
               eyebrow="Explore more"

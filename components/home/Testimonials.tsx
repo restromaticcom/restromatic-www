@@ -1,7 +1,16 @@
 import { Quote } from "lucide-react";
-import { Container, Placeholder, SectionHeading } from "@/components/ui/primitives";
+import { Container, SectionHeading } from "@/components/ui/primitives";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/motion";
 import { testimonials } from "@/lib/content";
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
 
 export function Testimonials() {
   return (
@@ -24,11 +33,12 @@ export function Testimonials() {
                   “{t.quote}”
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-4 border-t border-line pt-6">
-                  <Placeholder
-                    label={t.name}
-                    ratio="aspect-square"
-                    className="size-12 shrink-0 rounded-full"
-                  />
+                  <span
+                    className="grid size-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand to-coral text-sm font-bold text-white"
+                    aria-hidden
+                  >
+                    {initials(t.name)}
+                  </span>
                   <div>
                     <div className="text-sm font-bold text-ink">{t.name}</div>
                     <div className="text-sm text-muted">
