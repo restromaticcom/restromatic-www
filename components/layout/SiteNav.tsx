@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import * as Icons from "lucide-react";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { Logo, Button } from "@/components/ui/primitives";
+import { Logo, Button, Placeholder } from "@/components/ui/primitives";
 import { nav } from "@/lib/content";
 import { megaProduct, megaSolutions, megaFeatured } from "@/lib/pages";
 import { cn } from "@/lib/utils";
@@ -157,62 +157,88 @@ function NavLink({ href, children, onEnter }: { href: string; children: React.Re
   );
 }
 
+const megaChip =
+  "grid shrink-0 place-items-center rounded-xl bg-brand-50 text-brand transition-all duration-200 group-hover:bg-gradient-to-br group-hover:from-brand group-hover:to-coral group-hover:text-white group-hover:shadow-md group-hover:shadow-brand/30";
+
+function MegaActionStrip() {
+  return (
+    <div className="flex flex-col items-center justify-between gap-3 border-t border-line bg-cream/70 px-6 py-3.5 sm:flex-row">
+      <p className="text-sm text-muted">
+        Not sure where to start? <span className="font-semibold text-ink">We&apos;ll help you go live in a day.</span>
+      </p>
+      <div className="flex gap-2">
+        <Button href="/contact" variant="secondary" size="md">Book a Demo</Button>
+        <Button href="/join" variant="primary" size="md">Join Now</Button>
+      </div>
+    </div>
+  );
+}
+
 function ProductMega() {
   return (
-    <div className="grid gap-0 lg:grid-cols-[1fr_1fr_1fr_0.9fr]">
-      {megaProduct.map((group) => (
-        <div key={group.heading} className="border-line p-6 lg:border-r">
-          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted">{group.heading}</p>
-          <ul className="space-y-1">
-            {group.items.map((it) => (
-              <li key={it.href}>
-                <Link href={it.href} className="group flex gap-3 rounded-xl p-2.5 transition-colors hover:bg-cream">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                    <Icon name={it.icon} className="size-[18px]" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
-                      {it.title}
-                      {it.tag && <span className="rounded-full bg-brand-50 px-1.5 py-0.5 text-[10px] font-bold uppercase text-brand">{it.tag}</span>}
+    <div>
+      <div className="grid gap-0 lg:grid-cols-4">
+        {megaProduct.map((group) => (
+          <div key={group.heading} className="border-line p-5 lg:border-r">
+            <p className="mb-2.5 px-2.5 text-[11px] font-bold uppercase tracking-wider text-muted">{group.heading}</p>
+            <ul className="space-y-0.5">
+              {group.items.map((it) => (
+                <li key={it.href}>
+                  <Link href={it.href} className="group relative flex items-center gap-3 rounded-xl p-2.5 pr-8 transition-colors hover:bg-cream">
+                    <span className={cn(megaChip, "size-9")}>
+                      <Icon name={it.icon} className="size-[18px]" />
                     </span>
-                    <span className="block text-xs leading-snug text-muted">{it.desc}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      {/* Featured */}
-      <div className="bg-mesh p-6">
-        <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-line bg-white/60 p-5">
-          <div>
+                    <span className="min-w-0">
+                      <span className="flex items-center gap-1.5 text-sm font-semibold text-ink">
+                        {it.title}
+                        {it.tag && (
+                          <span className="rounded-full bg-gradient-to-r from-brand to-coral px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">{it.tag}</span>
+                        )}
+                      </span>
+                      <span className="block text-xs leading-snug text-muted">{it.desc}</span>
+                    </span>
+                    <ArrowRight className="absolute right-2.5 top-1/2 size-4 -translate-y-1/2 -translate-x-1 text-brand opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        {/* Featured preview */}
+        <div className="relative overflow-hidden bg-mesh p-5">
+          <div className="blob" style={{ background: "var(--color-brand)", width: 160, height: 160, top: -30, right: -20, opacity: 0.18 }} />
+          <div className="relative flex h-full flex-col rounded-2xl border border-line bg-white/70 p-4 backdrop-blur">
+            <Placeholder label={megaFeatured.art} ratio="aspect-[16/10]" tone="brand" className="mb-3" />
             <p className="text-sm font-bold text-ink">{megaFeatured.title}</p>
             <p className="mt-1 text-xs leading-relaxed text-muted">{megaFeatured.desc}</p>
+            <Link href={megaFeatured.href} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:gap-2.5 transition-all">
+              {megaFeatured.cta} <ArrowRight className="size-4" />
+            </Link>
           </div>
-          <Link href={megaFeatured.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
-            {megaFeatured.cta} <ArrowRight className="size-4" />
-          </Link>
         </div>
       </div>
+      <MegaActionStrip />
     </div>
   );
 }
 
 function SolutionsMega() {
   return (
-    <div className="grid gap-2 p-6 sm:grid-cols-2 lg:grid-cols-3">
-      {megaSolutions.map((it) => (
-        <Link key={it.href} href={it.href} className="group flex items-start gap-3 rounded-2xl border border-transparent p-3.5 transition-colors hover:border-line hover:bg-cream">
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-            <Icon name={it.icon} className="size-5" />
-          </span>
-          <span>
-            <span className="block text-sm font-semibold text-ink">{it.title}</span>
-            <span className="block text-xs text-muted">{it.desc}</span>
-          </span>
-        </Link>
-      ))}
+    <div>
+      <div className="grid gap-2 p-5 sm:grid-cols-2 lg:grid-cols-3">
+        {megaSolutions.map((it) => (
+          <Link key={it.href} href={it.href} className="group flex items-start gap-3 rounded-2xl border border-transparent p-3.5 transition-all hover:border-line hover:bg-cream hover:shadow-sm hover:shadow-ink/5">
+            <span className={cn(megaChip, "size-10")}>
+              <Icon name={it.icon} className="size-5" />
+            </span>
+            <span>
+              <span className="block text-sm font-semibold text-ink">{it.title}</span>
+              <span className="block text-xs text-muted">{it.desc}</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+      <MegaActionStrip />
     </div>
   );
 }

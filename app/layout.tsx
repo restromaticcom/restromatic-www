@@ -22,7 +22,7 @@ const SITE_URL = "https://restromatic.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Restromatic — Apka Restro, Automatic | Restaurant POS & Online Ordering",
+    default: "Restromatic — Your Restaurant, Automatic | Restaurant POS & Online Ordering",
     template: "%s | Restromatic",
   },
   description:
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     "WhatsApp ordering",
   ],
   openGraph: {
-    title: "Restromatic — Apka Restro, Automatic",
+    title: "Restromatic — Your Restaurant, Automatic",
     description:
       "The all-in-one restaurant OS for Pakistan: commission-free online ordering, POS, KDS, inventory, loyalty, no-code website builder, WhatsApp ordering, AI insights & FBR-ready invoicing.",
     url: SITE_URL,
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Restromatic — Apka Restro, Automatic",
+    title: "Restromatic — Your Restaurant, Automatic",
     description:
       "The all-in-one restaurant OS for Pakistan. Commission-free ordering, POS, KDS, AI, WhatsApp ordering & FBR-ready.",
   },

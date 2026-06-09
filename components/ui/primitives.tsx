@@ -1,6 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
 import * as React from "react";
-import { ReceiptText } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /* ── Container ───────────────────────────────────────────────────────── */
@@ -21,7 +21,8 @@ const buttonBase =
   "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:opacity-50";
 const buttonSizes = { md: "h-11 px-5 text-sm", lg: "h-13 px-7 text-base" };
 const buttonVariants = {
-  primary: "bg-brand text-brand-foreground shadow-sm shadow-brand/30 hover:bg-brand-dark hover:shadow-md hover:shadow-brand/30",
+  primary:
+    "bg-gradient-to-br from-brand to-[#ff6a4d] text-brand-foreground shadow-lg shadow-brand/25 hover:shadow-xl hover:shadow-brand/30 hover:brightness-[1.04]",
   secondary: "border border-line bg-white text-ink hover:border-brand/40 hover:bg-brand-50",
   ghost: "text-ink hover:bg-cream",
   dark: "bg-ink text-white hover:bg-ink-700",
@@ -101,15 +102,17 @@ export function SectionHeading({
 }
 
 /* ── Logo ────────────────────────────────────────────────────────────── */
-export function Logo({ className, dark = false }: { className?: string; dark?: boolean }) {
+export function Logo({ className }: { className?: string; dark?: boolean }) {
   return (
-    <Link href="/" className={cn("inline-flex items-center gap-2", className)} aria-label="Restromatic home">
-      <span className="grid size-9 place-items-center rounded-xl bg-brand text-white shadow-sm shadow-brand/30">
-        <ReceiptText className="size-5" />
-      </span>
-      <span className={cn("text-lg font-extrabold tracking-tight", dark ? "text-white" : "text-ink")}>
-        Restromatic
-      </span>
+    <Link href="/" className={cn("inline-flex items-center", className)} aria-label="Restromatic home">
+      <Image
+        src="/logo.png"
+        alt="Restromatic"
+        width={1731}
+        height={315}
+        priority
+        className="h-8 w-auto sm:h-9"
+      />
     </Link>
   );
 }

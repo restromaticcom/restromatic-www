@@ -14,12 +14,12 @@ export const nav = {
     { label: "Pricing", href: "#pricing" },
     { label: "FAQ", href: "#faq" },
   ],
-  cta: { label: "Start free trial", href: ADMIN_URL },
-  secondary: { label: "Book a demo", href: "#contact" },
+  cta: { label: "Join Now", href: "/join" },
+  secondary: { label: "Book a Demo", href: "/contact" },
 };
 
 export const hero = {
-  badge: "Apka Restro, Automatic",
+  badge: "Your Restaurant, Automatic",
   title: "Run your entire restaurant from one screen.",
   highlight: "one screen.",
   subtitle:
@@ -208,7 +208,7 @@ export const faq = {
 };
 
 export const cta = {
-  badge: "Apka Restro, Automatic",
+  badge: "Your Restaurant, Automatic",
   title: "Ready to put your restaurant on autopilot?",
   subtitle:
     "Join the restaurants ditching commissions and clutter for one platform that just works. Start free — no card, no commitment, no risk.",

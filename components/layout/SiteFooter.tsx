@@ -25,7 +25,7 @@ export function SiteFooter() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-4 text-sm leading-relaxed text-muted">{footer.blurb}</p>
-            <p className="mt-4 text-sm font-semibold text-brand">Apka Restro, Automatic.</p>
+            <p className="mt-4 text-sm font-semibold text-brand">Your Restaurant, Automatic.</p>
             <div className="mt-5 flex gap-2">
               {footer.socials.map((s) => (
                 <Social key={s} name={s} />
