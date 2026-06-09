@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand */
+  --color-brand: #e84040;
+  --color-brand-dark: #cf2f2f;
+  --color-brand-foreground: #ffffff;
+  --color-brand-50: #fff1f0;
+  --color-brand-100: #ffe2df;
+  --color-brand-200: #ffc9c4;
+
+  /* Ink / text */
+  --color-ink: #18181b;
+  --color-ink-700: #3f3f46;
+  --color-muted: #71717a;
+
+  /* Surfaces */
+  --color-cream: #faf9f7;
+  --color-blush: #fff7f5;
+  --color-line: #ece9e6;
+
+  /* Accent */
+  --color-amber: #f59e0b;
+  --color-emerald: #10b981;
+
+  /* Fonts */
+  --font-body: var(--font-inter);
+  --font-display: var(--font-jakarta);
+
+  /* Container */
+  --breakpoint-2xl: 88rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Reusable shell container */
+.shell {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem; /* 1280px */
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+
+/* Subtle grid / glow helpers used by sections */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.bg-radial-brand {
+  background: radial-gradient(60% 60% at 50% 0%, rgba(232, 64, 64, 0.10) 0%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
